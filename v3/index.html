@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shopping App</title>
+</head>
+<body>
+
+  <h1>Shopping App</h1>
+
+  <h3>Products</h3>
+  <ul id="products"></ul>
+
+  <script>
+  let products = ["Apple", "Banana", "Mango"];
+
+  let list = document.getElementById("products");
+
+  function display() {
+    list.innerHTML = "";
+    products.forEach((item, index) => {
+      let li = document.createElement("li");
+
+      li.innerHTML = item +
+        " <button onclick='deleteItem("+index+")'>Delete</button>";
+
+      list.appendChild(li);
+    });
+  }
+
+  function deleteItem(index) {
+    products.splice(index, 1);
+    display();
+  }
+
+  display();
+</script>
+
+<button onclick="addProduct()">Add Product</button>
+<button onclick="removeProduct()">Remove Last Product</button>
+
+</body>
+</html>
+
