@@ -1,43 +1,65 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Shopping App</title>
+  <title>Shopping App v3</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .product { border: 1px solid #ccc; padding: 10px; margin: 10px; width: 200px; display: inline-block; }
+    .add-btn { padding: 8px 12px; background: green; color: white; border: none; cursor: pointer; margin-top: 5px; }
+    .remove-btn { padding: 5px 10px; background: red; color: white; border: none; cursor: pointer; margin-left: 10px; }
+    #cart { margin-top: 20px; padding: 10px; background: #f9f9f9; border: 1px solid #aaa; }
+  </style>
 </head>
 <body>
+  <h1>Shopping App - V3</h1>
+  <h2>Products</h2>
+  <div class="product">
+    <h3>Apple</h3><p>$1.00</p>
+    <button class="add-btn" onclick="addToCart('Apple', 1.00)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <h3>Banana</h3><p>$0.50</p>
+    <button class="add-btn" onclick="addToCart('Banana', 0.50)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <h3>Cherry</h3><p>$2.00</p>
+    <button class="add-btn" onclick="addToCart('Cherry', 2.00)">Add to Cart</button>
+  </div>
 
-  <h1>Shopping App</h1>
-
-  <h3>Products</h3>
-  <ul id="products"></ul>
+  <div id="cart"><h2>Cart</h2><ul id="cart-list"></ul></div>
 
   <script>
-  let products = ["Apple", "Banana", "Mango"];
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-  let list = document.getElementById("products");
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
 
-  function display() {
-    list.innerHTML = "";
-    products.forEach((item, index) => {
-      let li = document.createElement("li");
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
 
-      li.innerHTML = item +
-        " <button onclick='deleteItem("+index+")'>Delete</button>";
+    function renderCart() {
+      const list = document.getElementById('cart-list');
+      list.innerHTML = '';
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.textContent = item.name + ' - $' + item.price.toFixed(2);
+        const btn = document.createElement('button');
+        btn.textContent = 'Remove';
+        btn.className = 'remove-btn';
+        btn.onclick = () => removeFromCart(index);
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
 
-      list.appendChild(li);
-    });
-  }
-
-  function deleteItem(index) {
-    products.splice(index, 1);
-    display();
-  }
-
-  display();
-</script>
-
-<button onclick="addProduct()">Add Product</button>
-<button onclick="removeProduct()">Remove Last Product</button>
-
+    renderCart();
+  </script>
 </body>
 </html>
 
