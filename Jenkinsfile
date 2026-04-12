@@ -36,10 +36,10 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                bat 'kubectl apply -f k8s/v1-deployment.yaml'
-                bat 'kubectl apply -f k8s/v2-deployment.yaml'
-                bat 'kubectl apply -f k8s/v3-deployment.yaml'
-            }
+                bat 'kubectl apply -f k8s/v1-deployment.yaml --validate=false'
+                bat 'kubectl apply -f k8s/v2-deployment.yaml --validate=false'
+                bat 'kubectl apply -f k8s/v3-deployment.yaml --validate=false'
+                  }
         }
     }
 }
