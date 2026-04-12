@@ -1,50 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Shopping App</title>
-</head>
-<body>
+<ul id="products"></ul>
+<h3>Cart</h3>
+<ul id="cart"></ul>
 
-  <h1>Shopping App</h1>
+<script>
+let products = ["Shoe","Dresses","Makeup"];
+let cart = [];
 
-  <h3>Products</h3>
-  <ul id="products"></ul>
+let list = document.getElementById("products");
 
-  <script>
-  let products = ["Apple", "Banana", "Mango"];
+products.forEach((item) => {
+  let li = document.createElement("li");
+  li.innerHTML = item + 
+  " <button onclick='addToCart(\""+item+"\")'>Add</button>";
+  list.appendChild(li);
+});
 
-  let list = document.getElementById("products");
+function addToCart(item){
+  cart.push(item);
+  displayCart();
+}
 
-  function display() {
-    list.innerHTML = "";
-    products.forEach((item, index) => {
-      let li = document.createElement("li");
-
-      li.innerHTML = item +
-        " <button onclick='removeProduct()'>Remove</button>";
-
-      list.appendChild(li);
-    });
-  }
-
-  function addProduct() {
-    let item = prompt("Enter product name:");
-    if(item) {
-      products.push(item);
-      display();
-    }
-  }
-
-  function removeProduct() {
-    products.pop();
-    display();
-  }
-
-  display();
+function displayCart(){
+  let c = document.getElementById("cart");
+  c.innerHTML="";
+  cart.forEach(i=>{
+    let li=document.createElement("li");
+    li.innerText=i;
+    c.appendChild(li);
+  });
+}
 </script>
-
-<button onclick="addProduct()">Add Product</button>
-<button onclick="removeProduct()">Remove Last Product</button>
-
-</body>
-</html>
