@@ -1,35 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Shopping App</title>
-</head>
-<body>
-
-  <h1>Shopping App</h1>
-
-  <h3>Products</h3>
-  <ul id="products"></ul>
-
-  <script>
-    // Product list
-    let products = ["Mango", "Banana", "Apple"];
-
-    let list = document.getElementById("products");
-
-    // Display products
-    products.forEach((item) => {
-      let li = document.createElement("li");
-
-      li.innerHTML = item + 
-      " <button onclick='addToCart()'>Add to Cart</button>";
-
-      list.appendChild(li);
-    });
-
-    function addToCart() {
-      alert("Item added to cart!");
-    }
-  </script>
-
-</body>
-</html>
+<h2>Products</h2>
+<ul>
+  <li>Shoe</li>
+  <li>Dresses</li>
+  <li>Makeup</li>
+</ul>
