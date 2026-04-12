@@ -10,8 +10,8 @@ pipeline {
         stage('Build & Push V1') {
             steps {
                 dir('v1') {
-                    sh 'docker build -t $DOCKERHUB_USER/shopping-app:v1 .'
-                    sh 'docker push $DOCKERHUB_USER/shopping-app:v1'
+                    bat 'docker build -t %DOCKERHUB_USER%/shopping-app:v1 .'
+                    bat 'docker push %DOCKERHUB_USER%/shopping-app:v1'
                 }
             }
         }
@@ -19,8 +19,8 @@ pipeline {
         stage('Build & Push V2') {
             steps {
                 dir('v2') {
-                    sh 'docker build -t $DOCKERHUB_USER/shopping-app:v2 .'
-                    sh 'docker push $DOCKERHUB_USER/shopping-app:v2'
+                    bat 'docker build -t %DOCKERHUB_USER%/shopping-app:v2 .'
+                    bat 'docker push %DOCKERHUB_USER%/shopping-app:v2'
                 }
             }
         }
@@ -28,17 +28,17 @@ pipeline {
         stage('Build & Push V3') {
             steps {
                 dir('v3') {
-                    sh 'docker build -t $DOCKERHUB_USER/shopping-app:v3 .'
-                    sh 'docker push $DOCKERHUB_USER/shopping-app:v3'
+                    bat 'docker build -t %DOCKERHUB_USER%/shopping-app:v3 .'
+                    bat 'docker push %DOCKERHUB_USER%/shopping-app:v3'
                 }
             }
         }
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl apply -f k8s/v1-deployment.yaml'
-                sh 'kubectl apply -f k8s/v2-deployment.yaml'
-                sh 'kubectl apply -f k8s/v3-deployment.yaml'
+                bat 'kubectl apply -f k8s/v1-deployment.yaml'
+                bat 'kubectl apply -f k8s/v2-deployment.yaml'
+                bat 'kubectl apply -f k8s/v3-deployment.yaml'
             }
         }
     }
